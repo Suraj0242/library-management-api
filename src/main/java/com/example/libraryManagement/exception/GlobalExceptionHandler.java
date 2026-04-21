@@ -38,6 +38,37 @@ private  static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHan
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
 
+    @ExceptionHandler(AuthorNotFoundException.class)
+    public ResponseEntity<Map<String,String>>handlesAuthorNotFound(AuthorNotFoundException ex){
+            logger.error("Author Not Found : {}",ex.getMessage());
+            Map<String,String >error = new HashMap<>();
+            error.put("error","Author Not Found");
+            error.put("message",ex.getMessage());
+
+            return  ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    @ExceptionHandler(CategoryNotFoundException.class)
+    public ResponseEntity<Map<String,String >> handlesCategoryNotFound(CategoryNotFoundException ex){
+            logger.error("Category Not Found : {}",ex.getMessage());
+            Map<String,String> error = new HashMap<>();
+            error.put("error","Author Not Found");
+            error.put("message",ex.getMessage());
+
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+    @ExceptionHandler(LoanNotFoundException.class)
+    public  ResponseEntity<Map<String, String >> handlesLoanNotFound(LoanNotFoundException ex){
+            logger.error("Loan Not Found: {}",ex.getMessage());
+            Map<String,String >error = new HashMap<>();
+            error.put("error","Loan Not Found");
+            error.put("message",ex.getMessage());
+
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+
+
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String,String>>handleGeneralException(Exception ex){
         logger.error("Unexpected Error Occured:{}",ex.getMessage());

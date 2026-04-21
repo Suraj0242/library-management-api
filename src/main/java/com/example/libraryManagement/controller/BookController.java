@@ -1,16 +1,21 @@
 package com.example.libraryManagement.controller;
 
+import com.example.libraryManagement.dto.BookRequest;
 import com.example.libraryManagement.entity.Book;
 import com.example.libraryManagement.exception.BookNotFoundException;
 import com.example.libraryManagement.service.BookService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/books")
 public class BookController {
 
-    private BookService bookService;
+    private final BookService bookService;
+
+
 
     public BookController(BookService bookService){
         this.bookService = bookService;
@@ -19,9 +24,19 @@ public class BookController {
 
 
     @PostMapping
-    public Book addBook(@RequestBody Book book){
-        return  bookService.addBook(book);
+    public Book addBook(@RequestBody BookRequest request) {
+
+        Book book = new Book();
+        book.setBookName(request.getBookName());
+
+        return bookService.addBook(
+                book,
+                request.getAuthorIds(),
+                request.getCategoryId()
+        );
     }
+
+
     @GetMapping("/{id}")
     public ResponseEntity<Book> getBookById(@PathVariable int id){
         return bookService.getBookById(id)

@@ -2,6 +2,7 @@ package com.example.libraryManagement.service;
 
 import com.example.libraryManagement.entity.User;
 import com.example.libraryManagement.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
@@ -10,7 +11,8 @@ import java.util.Optional;
 
 @Service
 public class UserService {
-    private UserRepository userRepository;
+
+    private final UserRepository userRepository;
     private List<User> users;
 
     public  UserService(UserRepository userRepository){
@@ -27,10 +29,10 @@ return  userRepository.save(user);
 }
 
 public Optional<User> getUserById(Long id){
-        return userRepository.findById(Math.toIntExact(id));
+        return userRepository.findById(id);
 }
 
-public  void deleteUserById(int id ){
+public  void deleteUserById(long id ){
          userRepository.deleteById(id);
 }
 

@@ -1,7 +1,12 @@
 package com.example.libraryManagement.service;
 
+import com.example.libraryManagement.entity.Author;
 import com.example.libraryManagement.entity.Book;
+import com.example.libraryManagement.entity.Category;
+import com.example.libraryManagement.repository.AuthorRepository;
 import com.example.libraryManagement.repository.BookRepository;
+import com.example.libraryManagement.repository.CategoryRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -9,19 +14,32 @@ import java.util.Optional;
 
 @Service
 public class BookService {
-    private BookRepository bookRepository;
 
-    public BookService(BookRepository bookRepository){
+    private final BookRepository bookRepository;
+    private final AuthorRepository authorRepository;
+    private final CategoryRepository categoryRepository;
+
+    public BookService(
+            BookRepository bookRepository,
+            AuthorRepository authorRepository,
+            CategoryRepository categoryRepository
+    )
+    {
         this.bookRepository = bookRepository;
+        this.authorRepository = authorRepository;
+        this.categoryRepository = categoryRepository;
     }
 
-//    public BookService (){
-//
-//    }
 
     // functionalities or services
 
-    public Book addBook (Book book){
+    public Book addBook (Book book , List <Long> authorId,Long categoryId ){
+
+        List <Author> authors = authorRepository.findAllById(authorId);
+
+        Category category = categoryRepository.findById(categoryId).orElseThrow(()-> new RuntimeException("Categroy Not Found"));
+        book.setAuthors(authors);
+        book.setCategory(category);
         return bookRepository.save(book);
     }
 

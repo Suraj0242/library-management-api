@@ -3,6 +3,8 @@ package com.example.libraryManagement.entity;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 @Table(name= "users")
 public class User {
@@ -12,9 +14,9 @@ public class User {
     private long id;
     private String username;
     private String email;
+@OneToMany(mappedBy = "user")
+private List<Loan>loans;
 
-    @OneToOne(mappedBy = "User",cascade =  CascadeType.ALL)
-    private  Profile profile;
 
     public User() {
     }
